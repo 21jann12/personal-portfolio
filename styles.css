@@ -1,0 +1,227 @@
+body {
+    margin: 0;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+#header {
+    width: 100%;
+    height: 80px;
+    background-color: gray;
+    padding: 0;
+    margin: 0;
+    position: fixed;
+    z-index: 999;
+}
+
+#navbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.nav-link {
+    display: inline-flex;
+    width: 120px;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    text-decoration: none;
+    color: black;
+}
+
+.nav-link:hover {
+    background-color: rgb(248, 248, 230);
+    transition: 0.3s;
+}
+
+#welcome-section {
+    display: flex;
+    background-color: rgb(233, 233, 233);
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    text-align: center;
+    background-image: url(gemini-2.5-flash-image_do_some_ants_with_this_style_and_texture-0.jpg);
+}
+
+#welcome-box {
+    color: white;
+    background-color: black;
+    padding: 15px;
+    box-shadow: 10px 10px 9px 4px rgb(26, 26, 26);
+    font-size: 1.5rem;
+}
+
+#welcome-p {
+    border-right: 2px solid #ffffff;
+    padding-right: 1px;
+    animation: blink 0.7s infinite step-end;
+    display: inline-block;
+    margin: 0;
+}
+
+@keyframes blink {
+    from, to {
+        border-color: transparent;
+    }
+    50% {
+        border-color: #ffffff;
+    }
+}
+
+#projects {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    background-color: rgb(248, 248, 230);
+    
+    width: 100%;
+}
+
+#projects > h2 {
+    font-size: 2.5rem;
+    text-decoration: underline;
+    margin-top: 72px;
+    margin-bottom: 40px;
+} 
+
+#projects-grid {
+    display: grid;  
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto 60px;
+    justify-items: center;
+}
+
+.project-tile {
+    display: flex;
+    flex-direction: column; 
+    background-color: #303841;
+    width: 360.91px;
+    height: 404.32px;
+    border-radius: 2px;
+    box-shadow: 0px 0px 12px 4px rgb(26, 26, 26);
+    transition: transform 0.3s ease;
+}
+
+.project-tile:hover {
+    transform: scale(1.02);
+}
+
+.project-link {
+    text-decoration: none;
+}
+
+.project-image {
+    width: 100%;
+    height: 341.24px;
+    object-fit: cover;
+}
+
+.project-title {
+    color: white;
+    font-size: 1.3rem;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.project-title::before {
+    content: '<';
+    color: white;
+    opacity: 0;
+    transition: all 0.3s;
+    margin-right: 10px;
+}
+
+.project-title::after {
+    content: '/>';
+    color: white;
+    opacity: 0;
+    transition: all 0.3s;
+    margin-left: 10px;
+}
+
+.project-tile:hover .project-title::before,
+.project-tile:hover .project-title::after {
+    opacity: 1;
+}
+
+.show-all {
+    display: block;
+    width: fit-content;
+    background-color: #303841;
+    color: white;
+    font-size: 1.4rem; 
+    padding: 15px 25px;
+    margin: 0 auto 70px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.show-all:hover {
+    background-color: black;
+    transform: scale(1.02);
+}
+
+#contact {
+    display: flex;
+    width: 100%;
+    min-height: calc(100vh - 100px);
+    background-color: black;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#contact > h2 {
+    font-size: 3rem;
+    margin-bottom: 0;
+    color: white;
+}
+
+#contact > p {
+    font-size: 1.5rem;
+    margin-top: 10px;
+    color: white;
+}
+
+#footer {
+    display: flex;
+    width: 100%;
+    height: 100px;
+    background-color: gray;
+    border-top: 7px solid rgb(248, 248, 230);
+    justify-content: center;
+    align-items: center;
+}
+
+#contact-links {
+    display: flex;
+    margin-top: 30px;
+    gap: 25px;
+}
+
+#profile-link {
+    text-decoration: none;
+    color: white;
+    font-size: 1.7rem;
+    transition: transform 0.3s ease;
+}
+
+#profile-link:hover {
+    transform: translateY(7px);
+    color: rgb(248, 248, 230);
+}
+
+@media (max-width: 768px) {
+  #projects-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
